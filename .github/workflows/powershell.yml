@@ -1,0 +1,23 @@
+name: PowerShell syntax
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test Windows PowerShell 5.1
+        shell: powershell
+        run: .\V2\tests\Test-Syntax.ps1
+
+      - name: Test PowerShell 7
+        shell: pwsh
+        run: .\V2\tests\Test-Syntax.ps1
